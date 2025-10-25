@@ -13,6 +13,10 @@ const poRoutes = require("./routes/sm/poRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
 const invoiceRoutes = require("./routes/sm/invoiceRoutes");
 const ticketRoutes = require("./routes/cm/ticketRoutes");
+const inventoryRoutes = require("./routes/inventoryRoutes");
+const categoryRoutes = require("./routes/categoryRoutes");
+const activityLogRoutes = require("./routes/productActivityLogsRoutes");
+
 
 // Repair module routes
 const technicianRoutes = require("./Repair/Route/technician.routes");
@@ -48,6 +52,12 @@ app.use("/api/repair/notifications", repairNotificationRoutes);
 
 //sales
 app.use("/api/sales", salesServer);
+
+//inevntory
+app.use("/api/inventory", inventoryRoutes);
+app.use("/api/category", categoryRoutes);
+app.use("/api/productActivityLog", activityLogRoutes);
+
 
 // 404
 app.use((req, res) => res.status(404).json({ message: "Route not found" }));

@@ -1,139 +1,304 @@
-import { Routes, Route, useLocation } from 'react-router-dom';
-import { AuthProvider } from './context/AuthContext';
-import ProtectedRoute from './routes/ProtectedRoute';
-import { ToastProvider } from './components/ToastProvider'; // ⬅️ add this
-import AuthRedirect from './components/AuthRedirect';
-import SalesApp from './Sales/SalesApp';
-import CustomerApp from './Sales/CustomerApp';
-import RepairApp from './Repair/App'; // ⬅️ Repair module
+import { Routes, Route, useLocation } from "react-router-dom";
+import { AuthProvider } from "./context/AuthContext";
+import ProtectedRoute from "./routes/ProtectedRoute";
+import { ToastProvider } from "./components/ToastProvider"; // ⬅️ add this
+import AuthRedirect from "./components/AuthRedirect";
+import SalesApp from "./Sales/SalesApp";
+import CustomerApp from "./Sales/CustomerApp";
+import RepairApp from "./Repair/App"; // ⬅️ Repair module
 
-import Navbar from './components/Navbar';
-import CustomerHome from './pages/CustomerHome';
-import AdminDashboard from './pages/DashboardAdmin';
-import SupplierManagement from './pages/admin/SupplierManagement';
-import DashboardSupplier from './pages/DashboardSupplier';
+import Navbar from "./components/Navbar";
+import CustomerHome from "./pages/CustomerHome";
+import AdminDashboard from "./pages/DashboardAdmin";
+import SupplierManagement from "./pages/admin/SupplierManagement";
+import DashboardSupplier from "./pages/DashboardSupplier";
 
-import NotFound from './pages/NotFound';
-import MyProducts from './pages/supplier/MyProducts';
-import ProductsAdmin from './pages/admin/ProductsAdmin';
-import POListAdmin from './pages/admin/POListAdmin';
-import PODetailAdmin from './pages/admin/PODetailAdmin';
-import OrdersPage from './pages/supplier/OrdersPage';
-import OrderView from './pages/supplier/OrderView';
-import AllNotifications from './pages/notifications/AllNotifications';
-import InvoicesAdmin from './pages/admin/InvoicesAdmin';
-import InvoiceDetailAdmin from './pages/admin/InvoiceDetailAdmin';
-import DamageInquiriesAdmin from './pages/admin/DamageInquiriesAdmin';
-import DamageInquiryDetailAdmin from './pages/admin/DamageInquiryDetailAdmin';
-import InvoicesList from './pages/supplier/InvoicesList';
-import InvoiceView from './pages/supplier/InvoiceView';
+import NotFound from "./pages/NotFound";
+import MyProducts from "./pages/supplier/MyProducts";
+import ProductsAdmin from "./pages/admin/ProductsAdmin";
+import POListAdmin from "./pages/admin/POListAdmin";
+import PODetailAdmin from "./pages/admin/PODetailAdmin";
+import OrdersPage from "./pages/supplier/OrdersPage";
+import OrderView from "./pages/supplier/OrderView";
+import AllNotifications from "./pages/notifications/AllNotifications";
+import InvoicesAdmin from "./pages/admin/InvoicesAdmin";
+import InvoiceDetailAdmin from "./pages/admin/InvoiceDetailAdmin";
+import DamageInquiriesAdmin from "./pages/admin/DamageInquiriesAdmin";
+import DamageInquiryDetailAdmin from "./pages/admin/DamageInquiryDetailAdmin";
+import InvoicesList from "./pages/supplier/InvoicesList";
+import InvoiceView from "./pages/supplier/InvoiceView";
 import AboutUs from "./pages/customer/AboutUs";
-import CustomerTicketsPage from './pages/customer/CustomerTicketsPage';
-import TicketDetailCustomer from './pages/customer/TicketDetailCustomer';
-import AdminTicketsList from './pages/admin/AdminTicketsList';
-import AdminTicketDetail from './pages/admin/AdminTicketDetail';
-import MySupProfile from './pages/supplier/MySupProfile';
+import CustomerTicketsPage from "./pages/customer/CustomerTicketsPage";
+import TicketDetailCustomer from "./pages/customer/TicketDetailCustomer";
+import AdminTicketsList from "./pages/admin/AdminTicketsList";
+import AdminTicketDetail from "./pages/admin/AdminTicketDetail";
+import MySupProfile from "./pages/supplier/MySupProfile";
 import MyProfile from "./pages/customer/MyProfile";
-import CustomersList from './pages/admin/CustomersList';
-
-
-
+import CustomersList from "./pages/admin/CustomersList";
+import Products from "./pages/admin/Store/Products";
+import AddProduct from "./pages/admin/Addproducts/AddProduct";
+import UpdateProduct from "./pages/admin/UpdateProducts/UpdateProduct";
+import ProductsTable from "./pages/admin/ProductsDisplay/ProductsTable";
+import ProductActivityLogDisplay from "./pages/admin/ProductActivityLog/ProductActivityLogDisplay";
+import AddCategories from "./pages/admin/AddCategories/AddCategories";
 
 export default function App() {
   const location = useLocation();
   // don't show default Navbar for sales routes and repair admin routes (but show for /repair/check-status)
-  const hideDefaultNavbar = location.pathname.startsWith('/sales') || 
-                            (location.pathname.startsWith('/repair') && !location.pathname.startsWith('/repair/check-status'));
+  const hideDefaultNavbar =
+    location.pathname.startsWith("/sales") ||
+    (location.pathname.startsWith("/repair") &&
+      !location.pathname.startsWith("/repair/check-status"));
   return (
     <AuthProvider>
-      <ToastProvider>{/* ⬅️ wrap the whole app so useToast works anywhere */}
+      <ToastProvider>
+        {/* ⬅️ wrap the whole app so useToast works anywhere */}
         <AuthRedirect>
           {!hideDefaultNavbar && <Navbar />}
           <Routes>
             <Route path="/" element={<CustomerHome />} />
             <Route path="/notifications" element={<AllNotifications />} />
 
-
             {/* Supplier pages */}
 
-            <Route path="/supplier" element={
-              <ProtectedRoute roles={['supplier']}><DashboardSupplier /></ProtectedRoute>
-            } />
-          <Route path="/supplier/myproducts" element={
-            <ProtectedRoute roles={['supplier']}><MyProducts /></ProtectedRoute>
-          } />
-          <Route path="/supplier/orders" element={
-            <ProtectedRoute roles={['supplier']}><OrdersPage /></ProtectedRoute>
-          } />
-          <Route path="/supplier/orders/:id" element={
-            <ProtectedRoute roles={['supplier']}><OrderView /></ProtectedRoute>
-          } />
-          <Route path="/supplier/invoices" element={
-            <ProtectedRoute roles={['supplier']}><InvoicesList /></ProtectedRoute>
-          } />
-          <Route path="/supplier/invoices/:id" element={
-            <ProtectedRoute roles={['supplier']}><InvoiceView /></ProtectedRoute>
-          } />
-          <Route path="/supplier/profile" element={
-            <ProtectedRoute roles={['supplier']}><MySupProfile /></ProtectedRoute>
-          } />
+            <Route
+              path="/supplier"
+              element={
+                <ProtectedRoute roles={["supplier"]}>
+                  <DashboardSupplier />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/supplier/myproducts"
+              element={
+                <ProtectedRoute roles={["supplier"]}>
+                  <MyProducts />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/supplier/orders"
+              element={
+                <ProtectedRoute roles={["supplier"]}>
+                  <OrdersPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/supplier/orders/:id"
+              element={
+                <ProtectedRoute roles={["supplier"]}>
+                  <OrderView />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/supplier/invoices"
+              element={
+                <ProtectedRoute roles={["supplier"]}>
+                  <InvoicesList />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/supplier/invoices/:id"
+              element={
+                <ProtectedRoute roles={["supplier"]}>
+                  <InvoiceView />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/supplier/profile"
+              element={
+                <ProtectedRoute roles={["supplier"]}>
+                  <MySupProfile />
+                </ProtectedRoute>
+              }
+            />
 
+            {/* Admin pages */}
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute roles={["admin"]}>
+                  <AdminDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/suppliers"
+              element={
+                <ProtectedRoute roles={["admin"]}>
+                  <SupplierManagement />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/products"
+              element={
+                <ProtectedRoute roles={["admin"]}>
+                  <ProductsAdmin />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/purchase-orders"
+              element={
+                <ProtectedRoute roles={["admin"]}>
+                  <POListAdmin />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/purchase-orders/:id"
+              element={
+                <ProtectedRoute roles={["admin"]}>
+                  <PODetailAdmin />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/invoices"
+              element={
+                <ProtectedRoute roles={["admin"]}>
+                  <InvoicesAdmin />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/invoices/:id"
+              element={
+                <ProtectedRoute roles={["admin"]}>
+                  <InvoiceDetailAdmin />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/damage-inquiries"
+              element={
+                <ProtectedRoute roles={["admin"]}>
+                  <DamageInquiriesAdmin />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/damage-inquiries/:id"
+              element={
+                <ProtectedRoute roles={["admin"]}>
+                  <DamageInquiryDetailAdmin />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/tickets"
+              element={
+                <ProtectedRoute roles={["admin"]}>
+                  <AdminTicketsList />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/tickets/:id"
+              element={
+                <ProtectedRoute roles={["admin"]}>
+                  <AdminTicketDetail />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/customers"
+              element={
+                <ProtectedRoute roles={["admin"]}>
+                  <CustomersList />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/products"
+              element={
+                <ProtectedRoute roles={["admin"]}>
+                  <Products/>
+                </ProtectedRoute>
+              }
+            />
 
-          {/* Admin pages */}
-          <Route path="/admin" element={
-            <ProtectedRoute roles={['admin']}><AdminDashboard /></ProtectedRoute>
-          } />
-          <Route path="/admin/suppliers" element={
-            <ProtectedRoute roles={['admin']}><SupplierManagement /></ProtectedRoute>
-          } />
-          <Route path="/admin/products" element={
-            <ProtectedRoute roles={['admin']}><ProductsAdmin /></ProtectedRoute>
-          } />
-          <Route path="/admin/purchase-orders" element={
-            <ProtectedRoute roles={['admin']}><POListAdmin /></ProtectedRoute>
-          } />
-          <Route path="/admin/purchase-orders/:id" element={
-            <ProtectedRoute roles={['admin']}><PODetailAdmin /></ProtectedRoute>
-          } />
-          <Route path="/admin/invoices" element={
-            <ProtectedRoute roles={['admin']}><InvoicesAdmin /></ProtectedRoute>
-          } />
-          <Route path="/admin/invoices/:id" element={
-            <ProtectedRoute roles={['admin']}><InvoiceDetailAdmin /></ProtectedRoute>
-          } />
-          <Route path="/admin/damage-inquiries" element={
-            <ProtectedRoute roles={['admin']}><DamageInquiriesAdmin /></ProtectedRoute>
-          } />
-          <Route path="/admin/damage-inquiries/:id" element={
-            <ProtectedRoute roles={['admin']}><DamageInquiryDetailAdmin /></ProtectedRoute>
-          } />
-          <Route path="/admin/tickets" element={<ProtectedRoute roles={['admin']}><AdminTicketsList /></ProtectedRoute>} />
-          <Route path="/admin/tickets/:id" element={<ProtectedRoute roles={['admin']}><AdminTicketDetail /></ProtectedRoute>} />
-          <Route path="/admin/customers" element={<ProtectedRoute roles={['admin']}><CustomersList /></ProtectedRoute>} />
+            <Route
+              path="/AddProduct"
+              element={
+                <ProtectedRoute roles={["admin"]}>
+                  <AddProduct />
+                </ProtectedRoute>
+              }
+            />
 
-          <Route path="/about" element={<AboutUs />} />
-          <Route path="/customer/tickets" element={<CustomerTicketsPage />} />
-          <Route path="/profile" element={<MyProfile />} />
-          <Route path="/customer/tickets/:id" element={<ProtectedRoute roles={['customer']}><TicketDetailCustomer /></ProtectedRoute>} />
+            <Route
+              path="/products/:id"
+              element={
+                <ProtectedRoute roles={["admin"]}>
+                  <UpdateProduct />
+                </ProtectedRoute>
+              }
+            />
 
-          {/* Customer Routes */}
-          <Route path="/customer/*" element={
-              <CustomerApp />
-          } />
+            <Route
+              path="/productsTable"
+              element={
+                <ProtectedRoute roles={["admin"]}>
+                  <ProductsTable />
+                </ProtectedRoute>
+              }
+            />
 
-          {/* Sales Module Routes */}
-          <Route path="/sales/*" element={
-            <ProtectedRoute roles={['sales_manager']}>
-              <SalesApp />
-            </ProtectedRoute>
-          } />
+            <Route
+              path="/productActivityLog"
+              element={
+                <ProtectedRoute roles={["admin"]}>
+                  <ProductActivityLogDisplay />
+                </ProtectedRoute>
+              }
+            />
 
-          {/* Repair Module Routes - Protection handled internally by Repair App */}
-          <Route path="/repair/*" element={<RepairApp />} />
+            <Route
+              path="/AddCategories"
+              element={
+                <ProtectedRoute roles={["admin"]}>
+                  <AddCategories />
+                </ProtectedRoute>
+              }
+            />
 
+            <Route path="/about" element={<AboutUs />} />
+            <Route path="/customer/tickets" element={<CustomerTicketsPage />} />
+            <Route path="/profile" element={<MyProfile />} />
+            <Route
+              path="/customer/tickets/:id"
+              element={
+                <ProtectedRoute roles={["customer"]}>
+                  <TicketDetailCustomer />
+                </ProtectedRoute>
+              }
+            />
 
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+            {/* Customer Routes */}
+            <Route path="/customer/*" element={<CustomerApp />} />
+
+            {/* Sales Module Routes */}
+            <Route
+              path="/sales/*"
+              element={
+                <ProtectedRoute roles={["sales_manager"]}>
+                  <SalesApp />
+                </ProtectedRoute>
+              }
+            />
+
+            {/* Repair Module Routes - Protection handled internally by Repair App */}
+            <Route path="/repair/*" element={<RepairApp />} />
+
+            <Route path="*" element={<NotFound />} />
+          </Routes>
         </AuthRedirect>
       </ToastProvider>
     </AuthProvider>
